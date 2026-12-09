@@ -7,6 +7,22 @@ PORT="${PORT:-10000}"
 sed -i "s/Listen 80/Listen ${PORT}/" /etc/apache2/ports.conf
 sed -i "s/:80/:${PORT}/g" /etc/apache2/sites-available/000-default.conf
 
+# Prepare the storage tree. storage/app may be a mounted Render disk, so this
+# runs at start-up (not only at build) and takes ownership after the mount.
+mkdir -p \
+  storage/app/public \
+  storage/app/backups \
+  storage/framework/cache/data \
+  storage/framework/sessions \
+  storage/framework/views \
+  storage/logs \
+  bootstrap/cache
+chown -R www-data:www-data storage bootstrap/cache
+chmod -R 775 storage bootstrap/cache
+
+# Expose public files (uploads) through public/storage.
+php artisan storage:link --force >/dev/null 2>&1 || true
+
 # Run migrations only for the service that owns them (the web service).
 # Retry while the database is still starting, then fail the deploy.
 if [ "${RUN_MIGRATIONS:-false}" = "true" ]; then

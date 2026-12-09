@@ -4,11 +4,16 @@ services:
   - type: web
     name: barangay-document-system
     runtime: docker
-    plan: free
+    # A persistent disk requires a paid instance type (free cannot attach disks).
+    plan: starter
     region: oregon
     branch: main
     dockerfilePath: ./Dockerfile
-    healthCheckPath: /
+    healthCheckPath: /up
+    disk:
+      name: barangay-storage
+      mountPath: /var/www/html/storage/app
+      sizeGB: 1
     envVars:
       - key: RUN_MIGRATIONS
         value: "true"

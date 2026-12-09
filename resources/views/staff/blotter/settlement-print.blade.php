@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Kasunduan — {{ $case->case_number }}</title><link rel="stylesheet" href="/css/barangay.css?v=20261015"><style>@page{size:A4;margin:18mm}body{background:#e9ecf4}.print-sheet{background:#fff;max-width:210mm;min-height:275mm;margin:24px auto;padding:24mm 18mm;box-shadow:0 4px 35px #0002;font-family:Georgia,serif;color:#15213a}.print-header{text-align:center;border-bottom:2px solid #182c50;padding-bottom:22px}.print-header h2{margin:0;font-size:23px;letter-spacing:.04em}.print-header p{margin:5px;font-size:13px}.print-title{text-align:center;margin:40px 0 26px;text-decoration:underline;text-underline-offset:6px;font-size:23px;letter-spacing:.06em}.print-body{font-size:15px;line-height:2;text-align:justify}.print-details{font-size:15px;line-height:1.9;margin:24px 0;border-left:3px solid #182c50;padding-left:16px}.terms{white-space:pre-wrap;border:1px solid #ccd3e0;padding:14px;margin:18px 0;font-size:15px;line-height:1.8}.signatures{display:flex;gap:40px;justify-content:space-between;margin-top:60px}.signatures div{flex:1;text-align:center}.signatures strong{display:block;border-top:1px solid #333;padding-top:8px;margin-top:44px;font-size:14px}.print-footer{border-top:1px solid #ddd;padding-top:16px;font-size:12px;line-height:1.5;margin-top:50px}.print-toolbar{max-width:930px;margin:20px auto;display:flex;gap:12px;justify-content:space-between;align-items:center}@media print{body{background:#fff}.print-toolbar{display:none}.print-sheet{padding:0;box-shadow:none;margin:0;min-height:auto}}@media screen and (max-width:700px){.print-sheet{padding:30px 20px;min-height:auto}.print-toolbar{padding:0 16px}}</style></head><body>
+<div class="print-toolbar"><a href="{{ route('staff.blotter.show', $case) }}" class="btn btn-outline">← Return to case</a><button onclick="window.print()" class="btn btn-primary">Print / Save as PDF</button></div>
+<article class="print-sheet">
+<div class="print-header"><p>Republic of the Philippines</p><p>{{ $barangay->province ?: 'Province Not Configured' }}</p><p>{{ $barangay->municipality ?: 'City / Municipality Not Configured' }}</p><h2>{{ $barangay->name }}</h2><p>Office of the Punong Barangay · Katarungang Pambarangay</p></div>
+<h2 class="print-title">KASUNDUAN<br><span style="font-size:15px;text-decoration:none">(Amicable Settlement)</span></h2>
+<div class="print-details">
+<p><strong>Case No.:</strong> {{ $case->case_number }}</p>
+<p><strong>Subject:</strong> {{ $case->subject }}</p>
+<p><strong>Date of settlement:</strong> {{ $case->settlement->settled_at?->format('F j, Y') }}</p>
+<p><strong>Recorded by:</strong> {{ $case->settlement->recordedBy?->name ?? '—' }}</p>
+</div>
+<p class="print-body">The parties listed below appeared before the Lupong Tagapamayapa and freely entered into the following amicable settlement:</p>
+<div class="print-details">
+<p><strong>Complainant(s):</strong> {{ $case->parties->where('role', 'complainant')->pluck('name')->join(', ') ?: '—' }}</p>
+<p><strong>Respondent(s):</strong> {{ $case->parties->where('role', 'respondent')->pluck('name')->join(', ') ?: '—' }}</p>
+</div>
+<div class="terms">{{ $case->settlement->terms }}</div>
+<p class="print-body">The parties acknowledge that they understood the terms of this settlement and voluntarily agreed to be bound by them. This Kasunduan closes the case before the Katarungang Pambarangay and may not be reopened except on the grounds allowed by law.</p>
+<div class="signatures"><div><strong>{{ $case->parties->where('role', 'complainant')->pluck('name')->join(', ') ?: 'Complainant' }}</strong>Complainant / s</div><div><strong>{{ $case->parties->where('role', 'respondent')->pluck('name')->join(', ') ?: 'Respondent' }}</strong>Respondent / s</div></div>
+<div class="signatures"><div><strong>{{ $case->settlement->recordedBy?->name ?? 'Lupon member' }}</strong>Recorded by / Lupon member</div><div><strong>{{ $barangay->signatory_name ?: 'Authorized signatory not configured' }}</strong>{{ $barangay->signatory_title }}</div></div>
+<div class="print-footer"><p>Case {{ $case->case_number }} · Settled {{ $case->settlement->settled_at?->format('F j, Y') }} · {{ $barangay->name }}</p><p>Confidential. This Kasunduan is issued from the barangay Katarungang Pambarangay records.</p></div>
+</article></body></html>

@@ -1,0 +1,16 @@
+@extends('layouts.staff')
+@section('title','Dashboard')
+@section('content')
+<div class="section-heading"><div><span class="eyebrow">OVERVIEW</span><h1>Document request dashboard</h1><p>Monitor applications and stay on top of your processing queue.</p></div><a href="{{ route('staff.requests.index') }}" class="btn btn-primary">Review requests →</a></div>
+<div class="stat-grid">
+<a class="stat-card stat-link" href="{{ route('staff.requests.index') }}"><span>Total requests</span><strong>{{ $total }}</strong><small>All applications →</small></a>
+<a class="stat-card stat-link" href="{{ route('staff.requests.index',['status'=>'pending']) }}"><span>Pending</span><strong>{{ $counts['pending'] ?? 0 }}</strong><small>Awaiting review →</small></a>
+<a class="stat-card stat-link" href="{{ route('staff.requests.index',['status'=>'under_review']) }}"><span>Under review</span><strong>{{ $counts['under_review'] ?? 0 }}</strong><small>Being verified →</small></a>
+<a class="stat-card stat-link" href="{{ route('staff.requests.index',['status'=>'needs_correction']) }}"><span>Needs correction</span><strong>{{ $counts['needs_correction'] ?? 0 }}</strong><small>Waiting for applicant →</small></a>
+<a class="stat-card stat-link" href="{{ route('staff.requests.index',['status'=>'ready_for_release']) }}"><span>Ready for release</span><strong>{{ $counts['ready_for_release'] ?? 0 }}</strong><small>Prepared documents →</small></a>
+</div>
+<div class="info-bar"><div><strong>Public applications: {{ $barangay->accepting_requests ? 'Enabled' : 'Disabled' }}</strong><small>Saved QR website: {{ $barangay->qr_public_url ?: 'Not configured — save a public HTTPS URL in QR posters' }}</small></div><a class="btn btn-outline" href="{{ route('staff.qr') }}">Manage QR posters →</a></div>
+<div class="card panel"><div class="panel-heading"><h2>Applications received · last 7 days</h2><span class="muted">Total: {{ $trend->sum('count') }}</span></div><div class="trend-grid" role="img" aria-label="Daily application counts for the past seven days">@php($maxCount=max(1,$trend->max('count')))
+@foreach($trend as $day)<div class="trend-day"><strong>{{ $day['count'] }}</strong><div class="trend-bar-wrap" title="{{ $day['date'] }}: {{ $day['count'] }} requests"><div class="trend-bar" style="height:{{ max(3,round($day['count']/$maxCount*100)) }}%"></div></div><small>{{ $day['label'] }}</small></div>@endforeach</div></div>
+<div class="card panel"><div class="panel-heading"><h2>Recent applications</h2><a href="{{ route('staff.requests.index') }}">View all →</a></div><div class="table-wrap" role="region" aria-label="Scrollable data table" tabindex="0"><table><thead><tr><th>Reference</th><th>Document</th><th>Submitted</th><th>Status</th><th></th></tr></thead><tbody>@forelse($recent as $item)<tr><td class="mono">{{ $item->reference }}</td><td>{{ $item->type->name }}</td><td>{{ $item->created_at->format('M j, Y') }}</td><td><span class="status-pill status-{{ $item->status }}">{{ $item->statusLabel() }}</span></td><td><a href="{{ route('staff.requests.show',$item) }}">Review →</a></td></tr>@empty<tr><td colspan="5" class="empty-row">No applications yet.</td></tr>@endforelse</tbody></table></div></div>
+@endsection

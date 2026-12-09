@@ -1,0 +1,241 @@
+/* Barangay v1.4 — accessible and responsive UI consistency layer.
+   Loaded last across resident, staff, authentication and account pages.
+   Only presentation, no document/printing business rules are changed. */
+:root {
+  --ui-text:#172c46;--ui-muted:#50667e;--ui-border:#cedce9;
+  --ui-surface:#ffffff;--ui-canvas:#f2f6fb;--ui-subtle:#f5f9fd;
+  --ui-blue:#185aa5;--ui-teal:#0e6c70;
+  --ui-gradient:linear-gradient(115deg,#174b91 0%,#11637d 56%,#0d6b67 100%);
+  --ui-radius:16px;--ui-radius-sm:10px;--ui-shadow:0 12px 34px rgba(23,53,88,.065);
+  --brand-gradient:var(--ui-gradient);
+  --canvas:var(--ui-canvas);--surface:var(--ui-surface);--surface-alt:var(--ui-subtle);
+  --text-strong:var(--ui-text);--text-soft:var(--ui-muted);--border-soft:var(--ui-border);
+}
+html {font-size:16px;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;}
+body:is(.staff-body,.account-body,.public-body,.auth-body) {
+  font-family: 'Instrument Sans',Inter,'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ui-text);font-size:15px;line-height:1.55;letter-spacing:normal;
+}
+:is(.staff-body,.public-body,.auth-body) a {text-underline-offset:3px}
+:is(.staff-body,.public-body,.auth-body) :focus-visible {outline:3px solid #138cbb;outline-offset:3px}
+/* Clear and coherent page hierarchy. */
+.staff-content .section-heading,.public-body .page-heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:24px}
+.staff-content .section-heading h1,.public-body .page-heading h1{
+  margin:4px 0 7px;font-size:clamp(1.65rem,2.3vw,2.25rem);line-height:1.15;
+  letter-spacing:-.035em;font-weight:800;color:var(--ui-text)
+}
+.staff-content .section-heading p,.public-body .page-heading p{font-size:14px;line-height:1.6;color:var(--ui-muted);max-width:65ch}
+.staff-content .eyebrow,.public-body .eyebrow {font-size:11px;letter-spacing:.105em;font-weight:800;color:var(--ui-teal)}
+.staff-content .card,.staff-content .panel,.public-body .card,.public-body .service-card,
+.account-card,.auth-panel {border:1px solid var(--ui-border);border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
+.staff-content .panel,.staff-content .card.panel{padding:clamp(18px,2.1vw,28px)}
+.staff-content :is(h2,h3),.public-body :is(h2,h3){letter-spacing:-.018em}
+.staff-content h2,.public-body h2{line-height:1.3}
+.staff-content .muted,.public-body .muted,.account-card-heading p{color:var(--ui-muted);line-height:1.6}
+/* Buttons: 44px target, predictable gradient with readable text throughout. */
+:is(.staff-body,.public-body) .btn, .auth-panel [data-flux-button],.account-card [data-flux-button] {
+  min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font-size:14px;font-weight:700;line-height:1.35;border-radius:10px;text-decoration:none;
+  padding:10px 16px;transition:background-color .16s,box-shadow .16s,transform .16s,border-color .16s
+}
+:is(.staff-body,.public-body) .btn-primary,
+.auth-panel [data-flux-button][data-variant="primary"],
+.account-card [data-flux-button][data-variant="primary"] {
+  background:var(--ui-gradient);border:1px solid transparent;color:white!important;
+  box-shadow:0 7px 19px rgba(15,73,108,.17)
+}
+:is(.staff-body,.public-body) .btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+:is(.staff-body,.public-body) .btn-ghost,
+:is(.staff-body,.public-body) .btn-outline {background:var(--ui-surface);color:var(--ui-blue);border:1px solid var(--ui-border)}
+:is(.staff-body,.public-body) .btn-ghost:hover,
+:is(.staff-body,.public-body) .btn-outline:hover {border-color:#4d9ba5;background:#eaf6f7;color:#075568}
+:is(.staff-body,.public-body) .btn-danger {min-height:44px}
+/* Shared field treatment: readable on iPhones, ample input targets. */
+:is(.staff-body,.public-body) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=button]):not([type=submit]):not([type=file]),select,textarea){
+  min-height:44px;font:inherit;font-size:16px!important;line-height:1.4;
+  border:1px solid #b9cada;background:var(--ui-surface);color:var(--ui-text);
+  border-radius:10px;padding:11px 12px;width:100%;max-width:100%;box-sizing:border-box
+}
+:is(.staff-body,.public-body) textarea{min-height:96px;resize:vertical}
+:is(.staff-body,.public-body) input[readonly]{background:var(--ui-subtle);color:var(--ui-muted);cursor:default}
+:is(.staff-body,.public-body) :is(input,textarea,select):focus-visible{outline:3px solid #57b9db;outline-offset:1px;border-color:#11687c}
+:is(.staff-body,.public-body) label{font-weight:700;font-size:14px;line-height:1.45;color:var(--ui-text)}
+:is(.staff-body,.public-body) label b {color:#a22e40}
+:is(.staff-body,.public-body) :is(input,textarea)::placeholder {color:#64758a;opacity:1}
+:is(.staff-body,.public-body) :is(input[type="checkbox"],input[type="radio"]){min-width:19px;min-height:19px;accent-color:#136878}
+:is(.staff-body,.public-body) .check-row{display:flex;align-items:flex-start;gap:12px;line-height:1.55}
+:is(.staff-body,.public-body) .check-row input{flex:0 0 19px;margin-top:3px}
+:is(.staff-body,.public-body) .form-grid {gap:20px}
+:is(.staff-body,.public-body) .form-full{margin-top:18px;display:block}
+:is(.staff-body,.public-body) .form-full :is(input,textarea,select),
+:is(.staff-body,.public-body) .form-grid label :is(input,textarea,select){margin-top:7px}
+:is(.staff-body,.public-body) .field-help{color:var(--ui-muted);font-size:12px;line-height:1.45;margin-top:5px}
+/* Staff navigation: not too long, touch-friendly, reliable active states. */
+.staff-body .sidebar{display:flex;flex-direction:column}
+.staff-body .sidebar-head{flex:0 0 auto}
+.staff-body .sidebar-scroll{scrollbar-gutter:stable;overscroll-behavior:contain}
+.staff-body .sidebar-link,.staff-body .sidebar-utility{min-height:45px;font-size:14px!important;line-height:1.25;letter-spacing:0}
+.staff-body .sidebar-caption{font-size:11px;letter-spacing:.14em;color:#b9d9eb}
+.staff-body .sidebar .sidebar-link.active,.staff-body .sidebar .sidebar-utility.active{
+  background:linear-gradient(95deg,rgba(84,151,222,.38),rgba(21,151,145,.28));
+  color:#fff;border-color:rgba(220,242,249,.24);box-shadow:inset 3px 0 #83e1d6
+}
+.staff-body .sidebar .sidebar-link:not(.active),.staff-body .sidebar .sidebar-utility:not(.active){color:#e5f1fa}
+.staff-body .sidebar :is(a,button):focus-visible{outline:3px solid #95f2e9;outline-offset:1px}
+.staff-body .sidebar-profile-copy strong {font-size:13px}
+.staff-body .staff-topbar{min-width:0;min-height:70px}
+.staff-body .staff-topbar-actions{flex-wrap:wrap;justify-content:flex-end}
+.staff-body .staff-page-name strong{font-size:15px;line-height:1.25}
+.staff-body .staff-page-name small{font-size:12px}
+.staff-body .staff-content{width:100%;max-width:1480px;margin-inline:auto}
+.staff-body .icon-action{min-width:44px;width:44px;min-height:44px;height:44px}
+.staff-body .appearance-select{min-height:44px!important;font-size:13px!important;width:auto!important;min-width:114px}
+/* Stat blocks: numeric hierarchy and stable grid. */
+.staff-body .stat-grid{gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+.staff-body .stat-card{min-width:0;padding:20px;border-radius:var(--ui-radius)}
+.staff-body .stat-card span{font-size:13px;font-weight:700;color:var(--ui-muted)}
+.staff-body .stat-card strong{font-variant-numeric:tabular-nums;line-height:1.2}
+/* Tables: readable, clear action columns, and deliberate horizontal scrolling. */
+.staff-content .table-wrap {border:1px solid var(--ui-border);border-radius:12px;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+.staff-content table{border-collapse:separate;border-spacing:0;width:100%;min-width:620px}
+.staff-content th{font-size:12px;letter-spacing:.055em;color:var(--ui-muted);background:var(--ui-subtle);font-weight:750;padding:14px 15px;text-align:left;white-space:nowrap}
+.staff-content td{font-size:13px;line-height:1.5;padding:14px 15px;border-bottom:1px solid var(--ui-border);color:var(--ui-text);overflow-wrap:anywhere}
+.staff-content tbody tr:hover{background:rgba(20,119,144,.045)}
+.staff-content .table-wrap a:not(.btn){color:var(--ui-blue);font-weight:700}
+.staff-content .table-wrap .btn{min-height:39px}
+.staff-content .table-wrap:focus-visible{outline:3px solid #57b9db;outline-offset:2px}
+.staff-content .pagination-controls{gap:10px}
+/* QR: prevent excessively long URLs from damaging grids. */
+.staff-body .qr-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px}
+.staff-body .qr-card{min-width:0;padding:24px 16px}
+.staff-body .qr-target-link{display:block;overflow-wrap:anywhere;word-break:break-word;font-size:12px;line-height:1.65}
+.staff-body .qr-address-form .action-buttons{align-items:center}
+.staff-body #qr-status{min-height:1.5em}
+/* Public portal: navigation wraps elegantly at phone sizes. */
+.public-body .public-header {background:var(--ui-surface);border-bottom:1px solid var(--ui-border)}
+.public-body .public-header .topbar{gap:14px;min-width:0}
+.public-body .top-links{display:flex;flex-wrap:wrap;gap:8px}
+.public-body .top-links a{display:inline-flex;align-items:center;min-height:42px;padding:8px 10px;border-radius:9px;font-size:14px;font-weight:700;color:var(--ui-blue)}
+.public-body .top-links a:hover{background:var(--ui-subtle)}
+.public-body .brand strong{overflow-wrap:anywhere}
+.public-body .page-content{min-width:0}
+.public-body .application-card{max-width:100%;padding:clamp(20px,3vw,32px)}
+.public-body .application-steps{list-style:none;counter-reset:none;padding:0;gap:10px}
+.public-body .application-steps li,.public-body .application-steps span{
+  font-size:13px!important;line-height:1.3;padding:12px 10px;
+  display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px
+}
+.public-body .detail-grid{min-width:0;gap:18px}
+.public-body .detail-grid strong{overflow-wrap:anywhere;line-height:1.5}
+.public-body .submit-row{gap:15px}
+.public-body .privacy-box{line-height:1.75}
+.public-body .info-strip{gap:12px}
+/* Empty states and notices: a clear treatment in every theme. */
+:is(.staff-body,.public-body) .notice {border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.65}
+:is(.staff-body,.public-body) .notice ul{padding-left:20px;margin:8px 0 0}
+:is(.staff-body,.public-body) .notice p{line-height:1.6}
+/* User settings share the same strong forms and rhythm. */
+.account-body .account-tabs a{min-height:44px;font-size:14px}
+.account-body .account-card-inner{max-width:760px}
+.account-body .account-card-heading h2{font-size:20px}
+.account-body .account-card-inner [data-flux-label]{font-size:14px;font-weight:700}
+.account-body .account-card-inner [data-flux-input] {min-height:44px}
+.account-body .account-card-inner [data-flux-button] {min-height:44px}
+.account-body .account-danger-zone{border-top:1px solid var(--ui-border);padding-top:24px;margin-top:32px}
+.auth-body .auth-panel{max-width:100%}
+.auth-body .auth-panel [data-flux-input]{font-size:16px;min-height:46px}
+.auth-body .auth-under-links{font-size:13px}
+.auth-body .auth-brand-message h1{line-height:1.12}
+/* Dense screens: don't let fixed columns cause overflow. */
+@media(max-width:1100px){
+  .staff-content .two-column{grid-template-columns:minmax(0,1fr)}
+  .staff-content .section-heading{align-items:flex-start;flex-wrap:wrap}
+  .staff-content .filter-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-items:end}
+}
+@media(max-width:900px){
+  .staff-body .sidebar{width:min(315px,90vw)}
+  .staff-body .sidebar-link,.staff-body .sidebar-utility{font-size:14px!important;min-height:46px}
+  .staff-body .staff-topbar{gap:8px}
+  .staff-body .staff-content{padding:20px 16px}
+  .staff-body .table-wrap{margin-inline:0}
+  .staff-body .section-heading{gap:16px}
+}
+@media(max-width:640px){
+  .staff-body .staff-topbar{position:sticky;padding:10px 12px;min-height:62px}
+  .staff-body .staff-topbar-actions{gap:6px}
+  .staff-body .staff-page-name strong{max-width:27ch;font-size:14px}
+  .staff-body .appearance-select{min-width:94px!important;max-width:112px!important}
+  .staff-body .staff-content{padding:16px 12px}
+  .staff-body .card.panel,.staff-body .panel{padding:17px 15px}
+  .staff-body .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .staff-body .stat-card{padding:15px 13px}
+  .staff-body .stat-card strong{font-size:27px}
+  .staff-body .section-heading h1,.public-body .page-heading h1{font-size:clamp(1.55rem,6.7vw,2rem)}
+  .staff-content .section-heading>.btn,.staff-content .section-heading>button{width:100%}
+  .staff-content .filter-row{grid-template-columns:1fr}
+  .staff-content .table-wrap table{min-width:550px}
+  .staff-body .action-buttons{gap:9px}
+  .staff-body .action-buttons .btn{flex:1 1 auto}
+  .public-body .public-header .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px}
+  .public-body .public-header .brand{min-width:0;grid-column:1}
+  .public-body .public-appearance{grid-column:2;grid-row:1;align-self:center}
+  .public-body .top-links{grid-column:1/-1;grid-row:2;display:flex;gap:4px;justify-content:space-between;border-top:1px solid var(--ui-border);padding-top:7px;width:100%}
+  .public-body .top-links a{font-size:13px!important;padding:8px 5px;justify-content:center;flex:1 1 30%;white-space:nowrap}
+  .public-body .page-content{padding-inline:12px}
+  .public-body .service-grid,.public-body .form-grid{grid-template-columns:1fr}
+  .public-body .application-card{padding:18px 15px!important}
+  .public-body .application-steps{gap:5px}
+  .public-body .application-steps li{padding:9px 5px;font-size:12px!important}
+  .public-body .detail-grid{grid-template-columns:1fr 1fr;gap:16px 12px}
+  .public-body .review-details .review-wide{grid-column:1/-1}
+  .public-body .submit-row{flex-direction:column;align-items:stretch}
+  .public-body .submit-row .btn,.public-body form>.btn{width:100%}
+  .public-body .info-strip{grid-template-columns:1fr 1fr}
+  .auth-form-side{min-height:100dvh}
+}
+@media(max-width:390px){
+  .staff-body .stat-grid{grid-template-columns:1fr 1fr}
+  .staff-body .staff-topbar .staff-page-name small{display:none}
+  .public-body .detail-grid{grid-template-columns:1fr}
+  .public-body .application-steps li{font-size:11px!important}
+}
+/* Accessible dark palette: distinguish surface levels, readable controls, legible tables. */
+html[data-theme="dark"]{
+  --ui-text:#edf5ff;--ui-muted:#bfd0e2;--ui-border:#3a516b;
+  --ui-surface:#172941;--ui-canvas:#0c192b;--ui-subtle:#203651;
+  --ui-blue:#a0d8fa;--ui-teal:#9de9e0;
+  --canvas:var(--ui-canvas);--surface:var(--ui-surface);--surface-alt:var(--ui-subtle);
+  --text-strong:var(--ui-text);--text-soft:var(--ui-muted);--border-soft:var(--ui-border)
+}
+html[data-theme="dark"] :is(.staff-body,.public-body) .btn-outline,
+html[data-theme="dark"] :is(.staff-body,.public-body) .btn-ghost{color:var(--ui-text);background:var(--ui-subtle);border-color:#526981}
+html[data-theme="dark"] :is(.staff-body,.public-body) .btn-outline:hover,
+html[data-theme="dark"] :is(.staff-body,.public-body) .btn-ghost:hover{background:#294e60;color:white;border-color:#75b7bf}
+html[data-theme="dark"] :is(.staff-body,.public-body) :is(input:not([type=checkbox]),select,textarea){background:var(--ui-subtle);color:var(--ui-text);border-color:#62748b}
+html[data-theme="dark"] :is(.staff-body,.public-body) input[readonly]{background:#263d54;color:#d5e6f5}
+html[data-theme="dark"] :is(.staff-body,.public-body) label{color:var(--ui-text)}
+html[data-theme="dark"] :is(.staff-body,.public-body) label b{color:#ffaeb9}
+html[data-theme="dark"] :is(.staff-body,.public-body) :is(input,textarea)::placeholder{color:#bdd0e3}
+html[data-theme="dark"] .staff-content th{background:#203651;color:#d1deee}
+html[data-theme="dark"] .staff-content td{border-color:#385068;color:#e6f3ff}
+html[data-theme="dark"] .staff-content tbody tr:hover{background:#254362}
+html[data-theme="dark"] .staff-body .table-wrap{border-color:#3a516b}
+html[data-theme="dark"] .public-body .top-links a{color:#a2e3ff}
+html[data-theme="dark"] .public-body .public-header .top-links{border-color:var(--ui-border)}
+html[data-theme="dark"] .staff-content .eyebrow,html[data-theme="dark"] .public-body .eyebrow{color:#8fe3de}
+html[data-theme="dark"] .public-body .application-steps .active{color:#dffff9}
+/* Progressive enhancement: usable mobile nav if scripts aren't available. */
+@media(max-width:900px){html:not(.has-js) body.staff-body .sidebar{position:static;transform:none;visibility:visible;width:100%;height:auto;max-height:400px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+/* Never restyle the official print copy or hide print content accidentally. */
+@media print{
+  .sidebar,.staff-topbar,.nav-backdrop,.staff-content .section-heading,.staff-content .filter-row,
+  .staff-content .pagination-controls,.skip-link,.public-header .public-appearance{display:none!important}
+  body:is(.staff-body,.public-body){background:#fff!important;color:#111!important}
+  body.staff-body .staff-shell{display:block!important}
+  body.staff-body .staff-content{width:100%;max-width:none;padding:0!important}
+  .qr-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .qr-card{break-inside:avoid;box-shadow:none!important}
+}

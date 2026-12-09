@@ -1,0 +1,136 @@
+# Render Blueprint for the Barangay Document System.
+# Create via: Render Dashboard -> New -> Blueprint -> connect this repo.
+services:
+  - type: web
+    name: barangay-document-system
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: APP_NAME
+        value: Barangay Document Services
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        sync: false
+      - key: APP_KEY
+        sync: false
+      - key: APP_TIMEZONE
+        value: Asia/Manila
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: barangay-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: barangay-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: barangay-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: barangay-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: barangay-db
+          property: password
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_ENCRYPT
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: LOG_CHANNEL
+        value: stack
+      - key: LOG_STACK
+        value: single
+      - key: LOG_LEVEL
+        value: error
+      - key: BACKUP_PASSPHRASE
+        sync: false
+      - key: RESIDENT_NOTIFICATIONS_ENABLED
+        value: "true"
+      - key: RESIDENT_NOTIFICATION_CHANNELS
+        value: sms,email
+      - key: RESIDENT_NOTIFICATION_QUEUE
+        value: default
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SMS_SENDER
+        sync: false
+      - key: BREVO_FROM_ADDRESS
+        sync: false
+      - key: BREVO_FROM_NAME
+        value: Barangay Document Services
+
+  - type: worker
+    name: barangay-queue-worker
+    runtime: docker
+    plan: starter
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    startCommand: php artisan queue:work --tries=3 --sleep=3 --timeout=90
+    envVars:
+      - key: APP_NAME
+        value: Barangay Document Services
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        sync: false
+      - key: APP_KEY
+        sync: false
+      - key: APP_TIMEZONE
+        value: Asia/Manila
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: barangay-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: barangay-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: barangay-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: barangay-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: barangay-db
+          property: password
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: LOG_CHANNEL
+        value: stack
+      - key: LOG_LEVEL
+        value: error
+
+databases:
+  - name: barangay-db
+    plan: free
+    databaseName: barangay
+    user: barangay

@@ -1,0 +1,19 @@
+BARANGAY SYSTEM v1.1 - STATIC VALIDATION REPORT
+===============================================
+PHP 8.4 syntax checked: 74 files (PASS)
+Node syntax checked: 4 files (PASS)
+Package.json: standard Vite, not Vite+ (PASS)
+Login: no unconditional register route (PASS)
+Database: additive nullable qr_public_url migration (PASS)
+Public QR paths and related source present (PASS)
+ZIP archive: 160 source files, integrity PASS
+SHA256: a9dbdea77cfc49b005b65775bf47a052f3acc8d62e7e666346a2cb457405efe6
+
+Runtime verification not performed:
+- composer install / artisan migrate / php artisan test
+- npm run build / npm audit / full mobile/browser/Cloudflare tunnel
+Those require the user's already-configured Windows development environment.
+
+Important: The release intentionally excludes the user's .env, SQLite DB,
+composer.lock, package-lock.json, vendor, node_modules and runtime storage.
+Keep existing locally repaired lockfiles; do not replace with old Vite+ lock.

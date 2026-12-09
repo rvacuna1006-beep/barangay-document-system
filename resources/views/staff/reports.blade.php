@@ -1,0 +1,12 @@
+@extends('layouts.staff')
+@section('title','Request reports')
+@section('content')
+<div class="section-heading"><div><span class="eyebrow">OPERATIONS</span><h1>Document service reports</h1><p>Aggregated request volumes only. Individual residents' data and tracking codes are not shown.</p></div><a class="btn btn-outline" href="{{ route('staff.requests.export') }}">Export request summary ↗</a></div>
+<section class="card panel"><form class="filter-row" method="GET"><label>Reporting period<select name="period">@foreach([7,30,90] as $option)<option value="{{ $option }}" @selected($days === $option)>Last {{ $option }} days</option>@endforeach</select></label><button class="btn btn-primary" type="submit">Update report</button></form></section>
+<div class="stat-grid"><div class="stat-card"><span>Requests received</span><strong>{{ $count }}</strong><small>Last {{ $days }} days</small></div><div class="stat-card"><span>Released</span><strong>{{ $byStatus['released'] ?? 0 }}</strong><small>Requests received in the period that are now released</small></div><div class="stat-card"><span>Pending</span><strong>{{ $byStatus['pending'] ?? 0 }}</strong><small>Awaiting initial review</small></div><div class="stat-card"><span>Aged open cases</span><strong>{{ $pendingAged }}</strong><small>Older than 3 days · across all dates</small></div></div>
+<div class="two-column">
+<section class="card panel"><h2>Document requests by service</h2><div class="table-wrap" role="region" aria-label="Scrollable data table" tabindex="0"><table><thead><tr><th>Service</th><th>Requests</th></tr></thead><tbody>@forelse($byType as $type)<tr><td>{{ $type->name }}</td><td>{{ $type->period_requests_count }}</td></tr>@empty<tr><td colspan="2" class="empty-row">No services found</td></tr>@endforelse</tbody></table></div></section>
+<section class="card panel"><h2>Current status of requests received in period</h2><div class="table-wrap"><table><thead><tr><th>Processing status</th><th>Requests</th></tr></thead><tbody>@foreach(\App\Models\DocumentRequest::STATUSES as $status)<tr><td><span class="status-pill status-{{ $status }}">{{ ucwords(str_replace('_',' ',$status)) }}</span></td><td>{{ $byStatus[$status] ?? 0 }}</td></tr>@endforeach</tbody></table></div></section>
+</div>
+<p class="muted">Counts reflect database records and processing status, not fees collected, legally issued certificates, or population totals. Cedula preparation requests are intake-only.</p>
+@endsection

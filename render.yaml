@@ -17,6 +17,8 @@ services:
     envVars:
       - key: RUN_MIGRATIONS
         value: "true"
+      - key: RUN_SCHEDULER
+        value: "true"
       - key: APP_NAME
         value: Barangay Document Services
       - key: APP_ENV

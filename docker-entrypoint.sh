@@ -23,6 +23,13 @@ chmod -R 775 storage bootstrap/cache
 # Expose public files (uploads) through public/storage.
 php artisan storage:link --force >/dev/null 2>&1 || true
 
+# Run the Laravel scheduler in the background on the service that owns the
+# storage disk. Render cron jobs cannot attach a disk, so the web service does it.
+if [ "${RUN_SCHEDULER:-false}" = "true" ]; then
+  echo "Starting Laravel scheduler." >&2
+  php artisan schedule:work --no-interaction >/dev/null 2>&1 &
+fi
+
 # Run migrations only for the service that owns them (the web service).
 # Retry while the database is still starting, then fail the deploy.
 if [ "${RUN_MIGRATIONS:-false}" = "true" ]; then

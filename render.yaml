@@ -9,7 +9,7 @@ services:
     region: oregon
     branch: main
     dockerfilePath: ./Dockerfile
-    healthCheckPath: /up
+    healthCheckPath: /health
     disk:
       name: barangay-storage
       mountPath: /var/www/html/storage/app

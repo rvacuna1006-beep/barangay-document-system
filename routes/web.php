@@ -22,6 +22,9 @@ use App\Http\Controllers\Staff\BlotterController;
 use App\Http\Controllers\Staff\BusinessPermitController;
 use Illuminate\Support\Facades\Route;
 
+// Liveness probe for the platform health check. No auth, no redirect, no DB.
+Route::get('/health', fn () => response()->json(['status' => 'ok']))->name('health');
+
 Route::get('/', [PublicDocumentController::class, 'index'])->name('home');
 Route::get('/privacy', PublicPrivacyController::class)->name('public.privacy');
 // Anyone holding a certificate can confirm it; the short code in the QR is signed.

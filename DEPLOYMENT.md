@@ -32,7 +32,7 @@ All other variables are set automatically by `render.yaml` or the database.
 
 ## 4. Post-deploy
 
-- The container runs `php artisan migrate --force` on startup.
+- The web service runs `php artisan migrate --force` on startup (gated by `RUN_MIGRATIONS=true`). It retries while the database starts, then fails the deploy if migrations keep failing. The worker does not run migrations.
 - Run `php artisan db:seed` once if you need demo data (via Render Shell).
 - The queue worker processes resident notifications. On the free plan, replace the worker with a cron job or set `QUEUE_CONNECTION=sync`.
 

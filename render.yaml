@@ -10,6 +10,8 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /
     envVars:
+      - key: RUN_MIGRATIONS
+        value: "true"
       - key: APP_NAME
         value: Barangay Document Services
       - key: APP_ENV
@@ -53,9 +55,7 @@ services:
       - key: QUEUE_CONNECTION
         value: database
       - key: LOG_CHANNEL
-        value: stack
-      - key: LOG_STACK
-        value: single
+        value: stderr
       - key: LOG_LEVEL
         value: error
       - key: BACKUP_PASSPHRASE
@@ -125,7 +125,7 @@ services:
       - key: QUEUE_CONNECTION
         value: database
       - key: LOG_CHANNEL
-        value: stack
+        value: stderr
       - key: LOG_LEVEL
         value: error
 

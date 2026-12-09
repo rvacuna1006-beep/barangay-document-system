@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
 
-# Install PHP dependencies (needed for frontend build, e.g. Livewire Flux CSS)
+# PHP dependencies (needed early for the Livewire Flux CSS build)
 FROM composer:2 AS vendor
 WORKDIR /app
 COPY . .
 RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs
 
-# Build frontend assets
+# Frontend assets
 FROM node:22-alpine AS frontend
 WORKDIR /app
 COPY package*.json ./
@@ -19,25 +19,19 @@ RUN npm run build
 FROM php:8.4-apache
 WORKDIR /var/www/html
 
-# System dependencies and PHP extensions
+# PHP extensions
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        git unzip libpq-dev libzip-dev libpng-dev libonig-dev libxml2-dev libicu-dev \
+        libpq-dev libzip-dev libpng-dev libonig-dev libicu-dev \
     && docker-php-ext-install -j$(nproc) \
         pdo pdo_pgsql mbstring exif pcntl bcmath gd zip intl opcache \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 
-# Composer
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
-
-# Application source
+# Application source and build output
 COPY . .
+COPY --from=vendor /app/vendor ./vendor
 COPY --from=frontend /app/public/build ./public/build
 
-# Install PHP dependencies
-RUN composer install --no-dev --optimize-autoloader --no-interaction
-
-# Permissions
 RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 

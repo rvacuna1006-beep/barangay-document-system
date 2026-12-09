@@ -1,11 +1,18 @@
 # syntax=docker/dockerfile:1
 
+# Install PHP dependencies (needed for frontend build, e.g. Livewire Flux CSS)
+FROM composer:2 AS vendor
+WORKDIR /app
+COPY . .
+RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs
+
 # Build frontend assets
 FROM node:22-alpine AS frontend
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
+COPY --from=vendor /app/vendor ./vendor
 RUN npm run build
 
 # Runtime

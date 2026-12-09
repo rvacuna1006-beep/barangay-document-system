@@ -40,5 +40,7 @@ All other variables are set automatically by `render.yaml` or the database.
 
 ```bash
 git remote add origin https://github.com/rvacuna1006-beep/barangay-document-system.git
-git push -u origin main
+git push --force -u origin main
 ```
+
+The remote already contains scaffolding commits, so a force push is required the first time.

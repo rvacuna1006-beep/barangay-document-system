@@ -19,6 +19,9 @@ RUN npm run build
 FROM php:8.4-apache
 WORKDIR /var/www/html
 
+# PHP upload limits for document scans
+COPY docker/php.ini /usr/local/etc/php/conf.d/zz-app.ini
+
 # PHP extensions
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libpq-dev libzip-dev libpng-dev libonig-dev libicu-dev \

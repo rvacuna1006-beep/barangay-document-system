@@ -62,10 +62,30 @@ The `s3` disk already exists in `config/filesystems.php`. Note: the encrypted ba
 
 - The web service runs `php artisan migrate --force` on startup (gated by `RUN_MIGRATIONS=true`). It retries while the database starts, then fails the deploy if migrations keep failing. The worker does not run migrations.
 - The web service runs the Laravel scheduler in the background (`RUN_SCHEDULER=true`). It fires `barangay:backup` nightly and `barangay:privacy:purge` monthly. These run inside the web container so they can write to the persistent disk. A Render cron job cannot attach a disk, so a separate cron service would not reach the backup folder. If you move backups to S3, a Render cron job becomes an option.
-- Run `php artisan db:seed` once if you need demo data (via Render Shell).
+- Do **not** run `php artisan db:seed` in production. It adds demo residents and sample data. Create the first admin with the command in section 6.
 - The queue worker processes resident notifications. On the free plan, replace the worker with a cron job or set `QUEUE_CONNECTION=sync`.
 
-## 6. Local git push (if needed)
+## 6. Create the first admin (production)
+
+The `barangay:create-admin` command creates one active, email-verified administrator. It has no default credentials and changes nothing else. Use it once instead of seeding demo data.
+
+1. Open the web service in the Render Dashboard.
+2. Choose **Shell**.
+3. Optional: check that an admin does not exist yet.
+   ```bash
+   php artisan tinker --execute="echo \App\Models\User::where('role','admin')->count();"
+   ```
+   If the count is above `0`, skip the rest of this section.
+4. Run the command once, in the interactive shell:
+   ```bash
+   php artisan barangay:create-admin
+   ```
+5. Enter the administrator name, email, password (at least 12 characters), and confirm the password.
+6. Store the password in a password manager. Do not share it in chat and do not commit it.
+
+The command fails if the email already exists or the password is too short, so it is safe to retry. It needs an interactive shell, because it prompts for each value. To add more staff later, use the Staff screen in the Admin area.
+
+## 7. Local git push (if needed)
 
 ```bash
 git remote add origin https://github.com/rvacuna1006-beep/barangay-document-system.git

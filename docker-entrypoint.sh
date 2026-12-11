@@ -27,7 +27,13 @@ php artisan storage:link --force >/dev/null 2>&1 || true
 # storage disk. Render cron jobs cannot attach a disk, so the web service does it.
 if [ "${RUN_SCHEDULER:-false}" = "true" ]; then
   echo "Starting Laravel scheduler." >&2
-  php artisan schedule:work --no-interaction >/dev/null 2>&1 &
+  (
+    while true; do
+      php artisan schedule:work --no-interaction >&2
+      echo "Scheduler exited; restarting in 5 seconds." >&2
+      sleep 5
+    done
+  ) &
 fi
 
 # Run migrations only for the service that owns them (the web service).

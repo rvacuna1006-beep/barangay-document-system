@@ -61,7 +61,7 @@ The `s3` disk already exists in `config/filesystems.php`. Note: the encrypted ba
 ## 5. Post-deploy
 
 - The web service runs `php artisan migrate --force` on startup (gated by `RUN_MIGRATIONS=true`). It retries while the database starts, then fails the deploy if migrations keep failing. The worker does not run migrations.
-- The web service runs the Laravel scheduler in the background (`RUN_SCHEDULER=true`). It fires `barangay:backup` nightly and `barangay:privacy:purge` monthly. These run inside the web container so they can write to the persistent disk. A Render cron job cannot attach a disk, so a separate cron service would not reach the backup folder. If you move backups to S3, a Render cron job becomes an option.
+- The web service runs the Laravel scheduler in the background (`RUN_SCHEDULER=true`). It fires `barangay:backup` nightly and `barangay:privacy:purge` monthly. These run inside the web container so they can write to the persistent disk. A Render cron job cannot attach a disk, so a separate cron service would not reach the backup folder. If you move backups to S3, a Render cron job becomes an option. Scheduler output goes to stderr, so task failures show in the Render logs. The scheduler restarts itself if it exits.
 - Do **not** run `php artisan db:seed` in production. It adds demo residents and sample data. Create the first admin with the command in section 6.
 - The queue worker processes resident notifications. On the free plan, replace the worker with a cron job or set `QUEUE_CONNECTION=sync`.
 
